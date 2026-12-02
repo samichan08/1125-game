@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STAR DODGER - 縦スクロール回避ゲーム</title>
+  <title>スタードッジャー - 縦スクロール回避ゲーム</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-color: #070710;
@@ -17,8 +17,8 @@
       --neon-yellow: #ffe600;
       --neon-green: #00ff66;
       --text-main: #f0f4ff;
-      --text-muted: #7a85a8;
-      --font-arcade: 'Press Start 2P', 'Courier New', monospace;
+      --text-muted: #8a95b8;
+      --font-arcade: 'Press Start 2P', 'DotGothic16', 'Meiryo', monospace;
     }
 
     * {
@@ -121,7 +121,7 @@
     }
 
     .overlay-title {
-      font-size: 20px;
+      font-size: 22px;
       line-height: 1.6;
       margin-bottom: 16px;
       color: var(--neon-yellow);
@@ -134,16 +134,16 @@
     }
 
     .overlay-sub {
-      font-size: 10px;
-      line-height: 2;
+      font-size: 12px;
+      line-height: 1.9;
       color: var(--text-main);
       margin-bottom: 24px;
     }
 
     .arcade-btn {
       font-family: var(--font-arcade);
-      font-size: 12px;
-      padding: 12px 20px;
+      font-size: 13px;
+      padding: 12px 22px;
       background: transparent;
       color: var(--neon-cyan);
       border: 2px solid var(--neon-cyan);
@@ -161,7 +161,7 @@
 
     /* サイドパネル */
     .side-panel {
-      width: 220px;
+      width: 240px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -176,7 +176,7 @@
     }
 
     .panel-label {
-      font-size: 9px;
+      font-size: 11px;
       color: var(--text-muted);
       margin-bottom: 8px;
       letter-spacing: 1px;
@@ -204,13 +204,13 @@
       justify-content: space-between;
       align-items: center;
       margin-top: 6px;
-      font-size: 10px;
+      font-size: 11px;
     }
 
     .shield-badge {
-      padding: 3px 6px;
+      padding: 3px 8px;
       border-radius: 3px;
-      font-size: 9px;
+      font-size: 10px;
       border: 1px solid #2a2a4a;
       color: var(--text-muted);
     }
@@ -247,8 +247,8 @@
     .sound-toggle {
       width: 100%;
       font-family: var(--font-arcade);
-      font-size: 9px;
-      padding: 9px 10px;
+      font-size: 11px;
+      padding: 9px 12px;
       background: #141428;
       color: var(--neon-green);
       border: 2px solid #2a2a4a;
@@ -269,7 +269,7 @@
     }
 
     .controls-box {
-      font-size: 8px;
+      font-size: 10px;
       line-height: 1.9;
       color: var(--text-muted);
     }
@@ -293,7 +293,7 @@
 <body>
 
   <header class="arcade-header">
-    <h1 class="arcade-title">STAR DODGER</h1>
+    <h1 class="arcade-title">スタードッジャー</h1>
   </header>
 
   <main class="arcade-cabinet">
@@ -301,44 +301,44 @@
       <canvas id="game" width="400" height="600"></canvas>
 
       <div id="overlay" class="overlay">
-        <div id="overlay-title" class="overlay-title">READY TO<br>LAUNCH</div>
-        <div id="overlay-sub" class="overlay-sub">DODGE ENEMIES &amp; FLY FAR!<br>PRESS ENTER OR CLICK</div>
-        <button id="overlay-btn" class="arcade-btn">START MISSION</button>
+        <div id="overlay-title" class="overlay-title">出撃準備完了</div>
+        <div id="overlay-sub" class="overlay-sub">迫りくる敵をよけて距離を競え！<br>Enterキー または クリックで開始</div>
+        <button id="overlay-btn" class="arcade-btn">ミッション開始</button>
       </div>
     </div>
 
     <aside class="side-panel">
       <div class="panel-box">
-        <div class="panel-label">HI-SCORE</div>
+        <div class="panel-label">ハイスコア</div>
         <div id="hiscore" class="panel-value cyan">000000 m</div>
       </div>
 
       <div class="panel-box">
-        <div class="panel-label">DISTANCE</div>
+        <div class="panel-label">走行距離</div>
         <div id="distance" class="panel-value">000000 m</div>
       </div>
 
       <div class="panel-box" style="display: flex; justify-content: space-between; gap: 10px;">
         <div style="flex: 1;">
-          <div class="panel-label">SPEED LV</div>
+          <div class="panel-label">スピードLV</div>
           <div id="level" class="panel-value green" style="text-align: left;">1</div>
         </div>
         <div style="flex: 1; text-align: right;">
-          <div class="panel-label">GRAZE</div>
+          <div class="panel-label">ニアミス</div>
           <div id="graze" class="panel-value cyan">0</div>
         </div>
       </div>
 
       <div class="panel-box">
-        <div class="panel-label">SHIP STATUS</div>
+        <div class="panel-label">機体ステータス</div>
         <div class="status-row">
-          <span>SHIELD</span>
-          <span id="shield-badge" class="shield-badge">NONE</span>
+          <span>シールド</span>
+          <span id="shield-badge" class="shield-badge">なし</span>
         </div>
         <div style="margin-top: 10px;">
           <div class="status-row">
-            <span>BOOST DASH</span>
-            <span id="boost-text" style="color: var(--neon-green); font-size: 8px;">READY</span>
+            <span>ブースト</span>
+            <span id="boost-text" style="color: var(--neon-green); font-size: 10px;">準備完了</span>
           </div>
           <div class="gauge-track">
             <div id="boost-gauge" class="gauge-fill"></div>
@@ -347,16 +347,16 @@
       </div>
 
       <button id="sound-btn" class="sound-toggle" type="button">
-        <span>SOUND (M)</span>
+        <span>効果音 (M)</span>
         <span id="sound-status">ON</span>
       </button>
 
       <div class="panel-box controls-box">
-        <div class="panel-label">CONTROLS</div>
-        <div class="controls-row"><span class="key-badge">ARROWS / WASD</span><span>MOVE</span></div>
-        <div class="controls-row"><span class="key-badge">SPACE / SHIFT</span><span>BOOST</span></div>
-        <div class="controls-row"><span class="key-badge">P</span><span>PAUSE</span></div>
-        <div class="controls-row"><span class="key-badge">R</span><span>RESTART</span></div>
+        <div class="panel-label">操作方法</div>
+        <div class="controls-row"><span class="key-badge">矢印 / WASD</span><span>移動</span></div>
+        <div class="controls-row"><span class="key-badge">Space / Shift</span><span>ブースト</span></div>
+        <div class="controls-row"><span class="key-badge">P</span><span>一時停止</span></div>
+        <div class="controls-row"><span class="key-badge">R</span><span>やり直し</span></div>
       </div>
     </aside>
   </main>
@@ -370,11 +370,11 @@
       const HEIGHT = 600;
       const STORAGE_KEY_HISCORE = 'star_dodger_hiscore';
 
-      const PLAYER_SPEED = 270;
+      const PLAYER_SPEED = 285;
       const BOOST_SPEED_MULT = 2.4;
-      const BOOST_DURATION = 0.22;   // 無敵ダッシュ時間(秒)
-      const BOOST_COOLDOWN = 2.8;    // クールタイム(秒)
-      const INVINCIBLE_DURATION = 1.2;
+      const BOOST_DURATION = 0.28;   // 無敵ダッシュ時間(秒)
+      const BOOST_COOLDOWN = 2.0;    // クールタイム(秒)
+      const INVINCIBLE_DURATION = 1.6;
 
       // ==========================================
       // Web Audio API レトロ効果音
@@ -505,7 +505,7 @@
       const player = {
         x: WIDTH / 2,
         y: HEIGHT - 85,
-        radius: 9, // 当たり判定は少し小さめにして快適性向上
+        radius: 7, // 当たり判定を小さくして避けやすく
         hasShield: false,
         invincibleTimer: 0,
         boostTimer: 0,
@@ -555,7 +555,7 @@
         levelEl.textContent = String(level);
         grazeEl.textContent = String(grazeCount);
 
-        shieldBadgeEl.textContent = player.hasShield ? 'ACTIVE' : 'NONE';
+        shieldBadgeEl.textContent = player.hasShield ? '展開中' : 'なし';
         shieldBadgeEl.classList.toggle('active', player.hasShield);
 
         const readyRatio = player.boostCooldown <= 0
@@ -565,8 +565,8 @@
         const isReady = player.boostCooldown <= 0;
         boostGaugeEl.classList.toggle('charging', !isReady);
         boostTextEl.textContent = player.boostTimer > 0
-          ? 'ACTIVE!'
-          : isReady ? 'READY' : 'CHARGING';
+          ? '発動中!'
+          : isReady ? '準備完了' : 'チャージ中';
         boostTextEl.style.color = isReady ? 'var(--neon-green)' : 'var(--neon-yellow)';
       }
 
@@ -594,8 +594,8 @@
         items = [];
         particles = [];
         popups = [];
-        enemySpawnTimer = 0.6;
-        itemSpawnTimer = 5.0;
+        enemySpawnTimer = 0.9;
+        itemSpawnTimer = 3.5;
 
         gameState = 'PLAYING';
         hideOverlay();
@@ -605,7 +605,7 @@
       function togglePause() {
         if (gameState === 'PLAYING') {
           gameState = 'PAUSED';
-          showOverlay('PAUSED', 'PRESS P TO RESUME', 'RESUME');
+          showOverlay('一時停止', 'Pキー または クリックで再開', '再開する');
         } else if (gameState === 'PAUSED') {
           gameState = 'PLAYING';
           hideOverlay();
@@ -621,9 +621,9 @@
         spawnExplosion(player.x, player.y, '#00f0ff', 16);
         updateHUD();
         showOverlay(
-          'MISSION FAILED',
-          `DISTANCE: ${Math.floor(distance)} m\nGRAZE: ${grazeCount}\nPRESS R OR ENTER`,
-          'RETRY',
+          'ミッション失敗',
+          `到達距離: ${Math.floor(distance)} m\nニアミス: ${grazeCount} 回\nRキー または Enterでリトライ`,
+          'もう一度遊ぶ',
           true
         );
       }
@@ -644,24 +644,24 @@
       // スポーン処理（敵・アイテム）
       // ==========================================
       function spawnEnemy() {
-        const speedMult = 1 + (level - 1) * 0.14;
+        const speedMult = 1 + (level - 1) * 0.09;
         const roll = Math.random();
 
         // レベルに応じて多彩な敵が登場
-        if (level >= 2 && roll < 0.22) {
+        if (level >= 3 && roll < 0.20) {
           // 高速突撃型（予告ラインあり）
           const x = 30 + Math.random() * (WIDTH - 60);
           enemies.push({
             type: 'charger',
             x,
             y: -25,
-            radius: 13,
-            vy: 560 * speedMult,
+            radius: 12,
+            vy: 420 * speedMult,
             vx: 0,
-            warnTimer: 0.72,
+            warnTimer: 0.95,
             grazed: false
           });
-        } else if (level >= 2 && roll < 0.48) {
+        } else if (level >= 2 && roll < 0.45) {
           // ジグザグ型
           const x = 50 + Math.random() * (WIDTH - 100);
           enemies.push({
@@ -669,25 +669,25 @@
             x,
             baseX: x,
             y: -24,
-            radius: 14,
-            vy: 210 * speedMult,
+            radius: 13,
+            vy: 165 * speedMult,
             phase: Math.random() * Math.PI * 2,
-            amp: 55 + Math.random() * 35,
-            freq: 3.2 + Math.random() * 1.2,
+            amp: 45 + Math.random() * 25,
+            freq: 2.6 + Math.random() * 1.0,
             grazed: false
           });
-        } else if (roll < 0.65) {
+        } else if (roll < 0.62) {
           // 大型メテオ
-          const radius = 22 + Math.random() * 8;
+          const radius = 18 + Math.random() * 7;
           enemies.push({
             type: 'meteor',
             x: radius + Math.random() * (WIDTH - radius * 2),
             y: -radius - 10,
             radius,
-            vy: (130 + Math.random() * 50) * speedMult,
-            vx: (Math.random() - 0.5) * 40,
+            vy: (110 + Math.random() * 40) * speedMult,
+            vx: (Math.random() - 0.5) * 30,
             angle: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 3,
+            rotSpeed: (Math.random() - 0.5) * 2.5,
             grazed: false
           });
         } else {
@@ -696,22 +696,22 @@
             type: 'basic',
             x: 24 + Math.random() * (WIDTH - 48),
             y: -20,
-            radius: 13,
-            vy: (210 + Math.random() * 80) * speedMult,
-            vx: (Math.random() - 0.5) * 30,
+            radius: 12,
+            vy: (165 + Math.random() * 55) * speedMult,
+            vx: (Math.random() - 0.5) * 24,
             grazed: false
           });
         }
       }
 
       function spawnItem() {
-        const isShield = Math.random() < 0.45;
+        const isShield = Math.random() < 0.55;
         items.push({
           type: isShield ? 'shield' : 'core',
           x: 32 + Math.random() * (WIDTH - 64),
           y: -20,
           radius: 12,
-          vy: 150,
+          vy: 135,
           pulse: 0
         });
       }
@@ -750,15 +750,15 @@
       // 更新処理
       // ==========================================
       function updateGame(dt) {
-        const speedFactor = 1 + (level - 1) * 0.14;
+        const speedFactor = 1 + (level - 1) * 0.09;
 
         // 距離加算＆レベルアップ
         const prevLevel = level;
-        distance += (105 * speedFactor) * dt;
-        level = Math.floor(distance / 500) + 1;
+        distance += (100 * speedFactor) * dt;
+        level = Math.floor(distance / 600) + 1;
         if (level > prevLevel) {
           audio.levelUp();
-          addPopup(WIDTH / 2, 120, `SPEED UP! LV ${level}`, '#00ff66');
+          addPopup(WIDTH / 2, 120, `スピードアップ! LV ${level}`, '#00ff66');
         }
 
         // 背景星・グリッド更新
@@ -823,15 +823,15 @@
         enemySpawnTimer -= dt;
         if (enemySpawnTimer <= 0) {
           spawnEnemy();
-          const baseInterval = Math.max(0.22, 0.72 - (level - 1) * 0.07);
-          enemySpawnTimer = baseInterval * (0.75 + Math.random() * 0.5);
+          const baseInterval = Math.max(0.38, 0.95 - (level - 1) * 0.065);
+          enemySpawnTimer = baseInterval * (0.8 + Math.random() * 0.45);
         }
 
         // アイテムスポーン
         itemSpawnTimer -= dt;
         if (itemSpawnTimer <= 0) {
           spawnItem();
-          itemSpawnTimer = 6.5 + Math.random() * 4.5;
+          itemSpawnTimer = 4.5 + Math.random() * 3.5;
         }
 
         // 敵の移動・当たり判定
@@ -860,8 +860,8 @@
 
           // 衝突＆ニアミス判定
           const dist = Math.hypot(player.x - e.x, player.y - e.y);
-          const hitDist = player.radius + e.radius - 2;
-          const grazeDist = hitDist + 22;
+          const hitDist = player.radius + e.radius - 3;
+          const grazeDist = hitDist + 24;
 
           if (dist < hitDist) {
             if (player.boostTimer > 0 || player.invincibleTimer > 0) {
@@ -872,7 +872,7 @@
               shakeTimer = 0.2;
               audio.shieldBreak();
               spawnExplosion(player.x, player.y, '#00f0ff', 18);
-              addPopup(player.x, player.y - 20, 'SHIELD SAVED!', '#00f0ff');
+              addPopup(player.x, player.y - 20, 'シールド防御!', '#00f0ff');
               enemies.splice(i, 1);
               continue;
             } else {
@@ -885,7 +885,7 @@
             distance += 25;
             audio.graze();
             spawnExplosion((player.x + e.x) / 2, (player.y + e.y) / 2, '#ffe600', 5);
-            addPopup(player.x, player.y - 18, 'GRAZE +25m', '#ffe600');
+            addPopup(player.x, player.y - 18, 'ニアミス +25m', '#ffe600');
           }
 
           if (e.y > HEIGHT + 50) {
@@ -905,10 +905,10 @@
               audio.pickup(true);
               if (player.hasShield) {
                 distance += 150;
-                addPopup(it.x, it.y, 'SHIELD +150m', '#00f0ff');
+                addPopup(it.x, it.y, 'シールド +150m', '#00f0ff');
               } else {
                 player.hasShield = true;
-                addPopup(it.x, it.y, 'SHIELD ON!', '#00f0ff');
+                addPopup(it.x, it.y, 'シールド展開!', '#00f0ff');
               }
               spawnExplosion(it.x, it.y, '#00f0ff', 12);
             } else {
@@ -1148,7 +1148,7 @@
           ctx.save();
           ctx.globalAlpha = Math.min(1, pop.life * 1.4);
           ctx.fillStyle = pop.color;
-          ctx.font = '9px "Press Start 2P", monospace';
+          ctx.font = '12px "DotGothic16", "Press Start 2P", monospace';
           ctx.textAlign = 'center';
           ctx.fillText(pop.text, pop.x, pop.y);
           ctx.restore();
